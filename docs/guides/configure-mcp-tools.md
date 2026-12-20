@@ -47,6 +47,29 @@ For manual or deployment-managed config, add this to `~/.nanobot/config.json`:
 }
 ```
 
+For a keyless remote Streamable HTTP server (for example, [Health Vietnam](https://github.com/healthvietnam/healthvietnam.com) — informational/non-diagnostic health reference and WHO Asia-Pacific calculators; send de-identified parameters only, never PII/PHI):
+
+```json
+{
+  "tools": {
+    "mcpServers": {
+      "health-vietnam": {
+        "type": "streamableHttp",
+        "url": "https://healthvietnam.com/mcp",
+        "headers": {
+          "User-Agent": "nanobot/mcp"
+        },
+        "enabledTools": [
+          "search_medical_guides",
+          "list_health_topics",
+          "calculate_health_metric"
+        ]
+      }
+    }
+  }
+}
+```
+
 Restart nanobot and ask a question that requires the MCP tool.
 
 </details>
